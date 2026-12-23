@@ -8,8 +8,8 @@ import gzip
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from apkinspect import kfqoq, vbfk, xor_gzip
-from apkinspect.common import parse_hex, validate_payload
+from apkflay import kfqoq, vbfk, xor_gzip
+from apkflay.common import parse_hex, validate_payload
 
 
 def kfqoq_blob(plaintext, key, kind, compressed=False):

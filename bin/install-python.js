@@ -6,7 +6,7 @@ const {findPython, root, venvExists, venvPath, venvPython} = require('./runtime'
 function run(command, args) {
   const result = spawnSync(command, args, {cwd: root, stdio: 'inherit'});
   if (result.error) {
-    console.error('apkinspect: %s' % result.error.message);
+    console.error('apkflay: %s' % result.error.message);
     process.exit(1);
   }
   if (result.status !== 0) {
@@ -17,7 +17,7 @@ function run(command, args) {
 const system = findPython();
 if (!system) {
   console.error(
-    'apkinspect: Python 3.9 or newer is required. Install Python and run apkinspect again.',
+    'apkflay: Python 3.9 or newer is required. Install Python and run apkflay again.',
   );
   process.exit(1);
 }

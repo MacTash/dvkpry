@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "apkinspect"
+name = "apkflay"
 version = "0.4.0"
 description = "Static decryptors and unpackers for packed Android APKs"
 readme = "README.md"
@@ -34,11 +34,11 @@ dev = [
 ]
 
 [project.scripts]
-apkinspect = "apkinspect.__main__:main"
+apkflay = "apkflay.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["apkinspect*"]
+include = ["apkflay*"]
 
 [tool.ruff]
 target-version = "py39"
@@ -50,7 +50,7 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.9"
-files = ["apkinspect"]
+files = ["apkflay"]
 ignore_missing_imports = true
 check_untyped_defs = false
 no_implicit_optional = true

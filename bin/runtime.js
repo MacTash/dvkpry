@@ -5,15 +5,15 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-const configuredVenv = process.env.APKINSPECT_VENV;
+const configuredVenv = process.env.APKFLAY_VENV;
 const venvPath = configuredVenv
   ? path.resolve(configuredVenv)
-  : path.join(root, '.apkinspect-venv');
+  : path.join(root, '.apkflay-venv');
 
 function systemPythonCandidates() {
   const candidates = [];
-  if (process.env.APKINSPECT_PYTHON) {
-    candidates.push({command: process.env.APKINSPECT_PYTHON, prefix: []});
+  if (process.env.APKFLAY_PYTHON) {
+    candidates.push({command: process.env.APKFLAY_PYTHON, prefix: []});
   }
   if (process.platform === 'win32') {
     candidates.push(

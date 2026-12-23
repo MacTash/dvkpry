@@ -28,7 +28,7 @@ MAX_RATIO = 500
 MAX_PARTS = 64
 MAX_ARTIFACTS = 256
 MAX_REPORTED_ERROR = 240
-_ATTEMPT_TOKEN = '__APKINSPECT_ATTEMPT_DIR__'
+_ATTEMPT_TOKEN = '__APKFLAY_ATTEMPT_DIR__'
 
 KNOWN_VARIANTS = {
     profile.name: profile.variants
@@ -479,7 +479,7 @@ class BlindRunner:
                 lcg_input = None
                 try:
                     with tempfile.NamedTemporaryFile(
-                            prefix='apkinspect-blind-', suffix='.dat', delete=False) as stream:
+                            prefix='apkflay-blind-', suffix='.dat', delete=False) as stream:
                         lcg_input = stream.name
                         stream.write(data)
                     if self._try(

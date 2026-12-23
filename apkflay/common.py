@@ -1,4 +1,4 @@
-"""Shared helpers for apkinspect subcommands."""
+"""Shared helpers for apkflay subcommands."""
 import hashlib
 import io
 import os
@@ -113,7 +113,7 @@ def write_file(path: str, data: bytes) -> None:
     path = os.fspath(path)
     parent = os.path.dirname(os.path.abspath(path)) or '.'
     os.makedirs(parent, exist_ok=True)
-    fd, temporary = tempfile.mkstemp(prefix='.apkinspect-', dir=parent)
+    fd, temporary = tempfile.mkstemp(prefix='.apkflay-', dir=parent)
     try:
         with os.fdopen(fd, 'wb') as fh:
             fh.write(data)

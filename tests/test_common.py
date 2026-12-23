@@ -8,9 +8,9 @@ import unittest
 import zipfile
 import zlib
 
-from apkinspect import fogky
-from apkinspect.__main__ import build_parser, main
-from apkinspect.common import ToolError, pkcs7_unpad, read_asset, safe_basename, safe_output_path, verify_zip, write_file
+from apkflay import fogky
+from apkflay.__main__ import build_parser, main
+from apkflay.common import ToolError, pkcs7_unpad, read_asset, safe_basename, safe_output_path, verify_zip, write_file
 
 
 class CommonTests(unittest.TestCase):
@@ -51,7 +51,7 @@ class CommonTests(unittest.TestCase):
             write_file(path, b'new')
             with open(path, 'rb') as fh:
                 self.assertEqual(fh.read(), b'new')
-            self.assertFalse(any(name.startswith('.apkinspect-')
+            self.assertFalse(any(name.startswith('.apkflay-')
                                  for name in os.listdir(os.path.dirname(path))))
 
 

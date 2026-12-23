@@ -1,8 +1,8 @@
 import io
 import unittest
 
-from apkinspect.__main__ import build_parser
-from apkinspect.ui import UI, ui_for
+from apkflay.__main__ import build_parser
+from apkflay.ui import UI, ui_for
 
 
 class UITests(unittest.TestCase):

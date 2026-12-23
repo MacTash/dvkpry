@@ -1,5 +1,5 @@
 {
-  "name": "apkinspect",
+  "name": "apkflay",
   "version": "0.4.0",
   "description": "Static decryptors and unpackers for packed Android APKs",
   "keywords": [
@@ -13,10 +13,10 @@
     "node": ">=18"
   },
   "bin": {
-    "apkinspect": "bin/apkinspect.js"
+    "apkflay": "bin/apkflay.js"
   },
   "files": [
-    "apkinspect/*.py",
+    "apkflay/*.py",
     "bin/*.js",
     "pyproject.toml",
     "README.md",

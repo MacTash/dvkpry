@@ -5,9 +5,9 @@ import os
 import tempfile
 import unittest
 
-from apkinspect import splitkey
-from apkinspect.__main__ import main
-from apkinspect.common import ToolError
+from apkflay import splitkey
+from apkflay.__main__ import main
+from apkflay.common import ToolError
 
 
 def make_method(size=32, registers=(1, 2), name='keyBuilder'):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Effectiveness checks for apkinspect, using an update.enc-line carrier.
+"""Effectiveness checks for apkflay, using an update.enc-line carrier.
 
 The carrier is an update.enc-line sample (assets/update.enc XOR-encrypted,
 key in libpayload.so rodata). It is NOT part of this repo - point
@@ -16,8 +16,8 @@ import tempfile
 import unittest
 import zipfile
 
-APK = os.environ.get('APKINSPECT_TEST_APK', r'C:\projects\apks\union.apk')
-CLI = [sys.executable, '-m', 'apkinspect']
+APK = os.environ.get('APKFLAY_TEST_APK', r'C:\projects\apks\union.apk')
+CLI = [sys.executable, '-m', 'apkflay']
 
 
 def run_cli(*argv):

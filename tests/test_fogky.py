@@ -16,11 +16,11 @@ import tempfile
 import unittest
 import zipfile
 
-APK = os.environ.get('APKINSPECT_FOGKY_APK',
+APK = os.environ.get('APKFLAY_FOGKY_APK',
                      r'C:\projects\apks\NextGen_mParivahan_Official.apk')
 KEY = ('4345f79c3daab6bc3ddeaae19e8c5f451290e1f679a7b0136403d0b28808988d')
 ASSET = 'assets/dnshz4t'
-CLI = [sys.executable, '-m', 'apkinspect']
+CLI = [sys.executable, '-m', 'apkflay']
 
 
 def run_cli(*argv):

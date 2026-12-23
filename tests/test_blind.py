@@ -8,9 +8,9 @@ import unittest
 from unittest import mock
 import zipfile
 
-from apkinspect import blind
-from apkinspect.__main__ import build_parser, normalize_argv
-from apkinspect.profiles import profile_by_name
+from apkflay import blind
+from apkflay.__main__ import build_parser, normalize_argv
+from apkflay.profiles import profile_by_name
 
 
 def make_manifest():
@@ -112,7 +112,7 @@ class BlindTests(unittest.TestCase):
             path = os.path.join(directory, 'carrier.zip')
             with open(path, 'wb') as stream:
                 stream.write(b'PK')
-            with mock.patch('apkinspect.blind.zipfile.ZipFile', return_value=Archive()):
+            with mock.patch('apkflay.blind.zipfile.ZipFile', return_value=Archive()):
                 infos = blind._archive_info(path)
         self.assertIn('assets/protected.bin', infos)
 

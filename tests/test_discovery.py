@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from unittest import mock
 
-from apkinspect import blind, keys
-from apkinspect.__main__ import main
-from apkinspect.common import ToolError
+from apkflay import blind, keys
+from apkflay.__main__ import main
+from apkflay.common import ToolError
 from tests.test_blind import make_dex, make_manifest, write_zip
 
 

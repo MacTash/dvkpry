@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apkinspect - static decryptors and unpackers for packed Android APKs."""
+"""apkflay - static decryptors and unpackers for packed Android APKs."""
 import argparse
 import sys
 import time
@@ -46,7 +46,7 @@ def normalize_argv(argv=None):
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog='apkinspect',
+        prog='apkflay',
         description='Static decryptors/unpackers for packed Android APKs.')
     parser.add_argument('--version', action='version', version=__version__)
     add_ui_options(parser)

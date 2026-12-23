@@ -14,8 +14,8 @@ import tempfile
 import unittest
 import zipfile
 
-APK = os.environ.get('APKINSPECT_TEST_CLOAK_APK', r'C:\projects\apks\SBI.Credit.Card-2.apk')
-CLI = [sys.executable, '-m', 'apkinspect']
+APK = os.environ.get('APKFLAY_TEST_CLOAK_APK', r'C:\projects\apks\SBI.Credit.Card-2.apk')
+CLI = [sys.executable, '-m', 'apkflay']
 
 
 def run_cli(*argv):

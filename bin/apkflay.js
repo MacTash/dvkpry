@@ -7,14 +7,14 @@ const {venvExists, venvPython} = require('./runtime');
 
 const args = process.argv.slice(2);
 if (!venvExists()) {
-  console.error('apkinspect: initializing Python runtime...');
+  console.error('apkflay: initializing Python runtime...');
   const bootstrap = spawnSync(
     process.execPath,
     [path.join(__dirname, 'install-python.js')],
     {stdio: 'inherit'},
   );
   if (bootstrap.error) {
-    console.error('apkinspect: %s' % bootstrap.error.message);
+    console.error('apkflay: %s' % bootstrap.error.message);
     process.exit(1);
   }
   if (bootstrap.status !== 0) {
@@ -24,11 +24,11 @@ if (!venvExists()) {
 
 const child = spawn(
   venvPython(),
-  ['-m', 'apkinspect', ...args],
+  ['-m', 'apkflay', ...args],
   {stdio: 'inherit', env: process.env},
 );
 child.on('error', (error) => {
-  console.error('apkinspect: %s' % error.message);
+  console.error('apkflay: %s' % error.message);
   process.exitCode = 1;
 });
 child.on('exit', (code, signal) => {
