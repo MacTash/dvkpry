@@ -6,7 +6,7 @@ dist/
 *.whl
 .pytest_cache/
 .venv/
-.apkflay-venv/
+.dvkpry-venv/
 node_modules/
 npm-debug.log*
 unpacked/

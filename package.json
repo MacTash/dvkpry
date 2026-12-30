@@ -1,5 +1,5 @@
 {
-  "name": "apkflay",
+  "name": "dvkpry",
   "version": "0.4.0",
   "description": "Static decryptors and unpackers for packed Android APKs",
   "keywords": [
@@ -13,10 +13,10 @@
     "node": ">=18"
   },
   "bin": {
-    "apkflay": "bin/apkflay.js"
+    "dvkpry": "bin/dvkpry.js"
   },
   "files": [
-    "apkflay/*.py",
+    "dvkpry/*.py",
     "bin/*.js",
     "pyproject.toml",
     "README.md",

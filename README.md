@@ -1,14 +1,14 @@
-# apkflay
+# dvkpry
 
-`apkflay` is a static analysis and unpacking CLI for Android APKs. It
+`dvkpry` is a static analysis and unpacking CLI for Android APKs. It
 contains focused transforms for observed packer, loader, and protector
 families. It does not run an APK, emulate Android, or bypass application
 signing.
 
 The project is usable in two ways:
 
-- `npm install -g https://github.com/MacTash/apkflay.git` for
-  a direct repository installation that exposes the `apkflay` command.
+- `npm install -g https://github.com/MacTash/dvkpry.git` for
+  a direct repository installation that exposes the `dvkpry` command.
 - `python -m pip install .` when Python packaging is preferred.
 
 Both paths install the complete runtime command set. There are no optional
@@ -31,54 +31,54 @@ Python interpreter, so Python must already be installed and discoverable.
 Install directly from the repository:
 
 ```bash
-npm install --global https://github.com/MacTash/apkflay.git
-apkflay --help
-apkflay --version
+npm install --global https://github.com/MacTash/dvkpry.git
+dvkpry --help
+dvkpry --version
 ```
 
 This installs the repository directly and exposes the same command as a local
-checkout installation. Use the full `apkflay` repository name and the HTTPS
+checkout installation. Use the full `dvkpry` repository name and the HTTPS
 URL above; npm's `github:` shorthand may attempt SSH and require a GitHub key.
 
 From a checkout of this repository, the equivalent local installation is:
 
 ```bash
 npm install --global .
-apkflay --help
+dvkpry --help
 ```
 
 For a project-local installation:
 
 ```bash
 npm install
-npx apkflay --help
+npx dvkpry --help
 ```
 
 The launcher creates an isolated Python environment inside the installed
-package on first use and installs `apkflay` plus all runtime dependencies
+package on first use and installs `dvkpry` plus all runtime dependencies
 there. It does not modify the user's global Python environment.
 
-If the Python executable is not on `PATH`, set `APKFLAY_PYTHON` before
-running `apkflay`. For example, in PowerShell:
+If the Python executable is not on `PATH`, set `DVKPRY_PYTHON` before
+running `dvkpry`. For example, in PowerShell:
 
 ```powershell
-$env:APKFLAY_PYTHON = 'C:\Python312\python.exe'
-apkflay --help
+$env:DVKPRY_PYTHON = 'C:\Python312\python.exe'
+dvkpry --help
 ```
 
 On macOS and Linux, use the equivalent environment variable:
 
 ```bash
-APKFLAY_PYTHON=/path/to/python3 apkflay --help
+DVKPRY_PYTHON=/path/to/python3 dvkpry --help
 ```
 
-`APKFLAY_VENV` can be set when a different private environment directory is
-needed. The default is `.apkflay-venv` inside the installed npm package.
+`DVKPRY_VENV` can be set when a different private environment directory is
+needed. The default is `.dvkpry-venv` inside the installed npm package.
 
 The launcher checks for its private environment on first use and runs the
 Python bootstrap automatically. There is no npm lifecycle hook, so installing
 directly from GitHub does not require npm script-policy exceptions. The first
-`apkflay` command may take longer while Python dependencies are installed.
+`dvkpry` command may take longer while Python dependencies are installed.
 
 ## Install with Python
 
@@ -86,7 +86,7 @@ Install every runtime dependency and the command entry point directly:
 
 ```bash
 python -m pip install .
-apkflay --help
+dvkpry --help
 ```
 
 From a checkout, an editable installation is useful for development:
@@ -125,24 +125,24 @@ Every normal installation includes:
 ## Basic usage
 
 ```text
-apkflay <command> [options]
-apkflay --version
-apkflay --help
-apkflay <command> --help
+dvkpry <command> [options]
+dvkpry --version
+dvkpry --help
+dvkpry <command> --help
 ```
 
 The equivalent Python-module form is useful in a source checkout:
 
 ```text
-python -m apkflay <command> [options]
+python -m dvkpry <command> [options]
 ```
 
 Common options may appear before or after the command:
 
 ```text
-apkflay --no-color <command> [options]
-apkflay --quiet <command> [options]
-apkflay --progress auto|always|never <command> [options]
+dvkpry --no-color <command> [options]
+dvkpry --quiet <command> [options]
+dvkpry --progress auto|always|never <command> [options]
 ```
 
 - `--no-color` disables ANSI colors. `NO_COLOR` has the same effect.
@@ -198,8 +198,8 @@ valid ZIP/APK artifacts recursively, and stops when it finds a structurally
 complete APK. It never runs, installs, or emulates the sample.
 
 ```text
-apkflay blind APK -o blind-output [options]
-apkflay --blind APK -o blind-output
+dvkpry blind APK -o blind-output [options]
+dvkpry --blind APK -o blind-output
 ```
 
 | Option | Default | Meaning |
@@ -220,7 +220,7 @@ exist. Encrypted archive members are skipped individually, so readable payload
 assets can still be tested. Successful ZIP outputs and nested `.apk` members
 are queued for further analysis, with digest-based cycle detection and the
 configured limits. Use `--profile` when a run should stay within a known
-adapter family. Run `apkflay profiles --json` separately when the built-in
+adapter family. Run `dvkpry profiles --json` separately when the built-in
 profile metadata is needed for automation.
 
 A result is accepted as final only when the ZIP passes integrity checks, the
@@ -244,9 +244,9 @@ attempt uses a fresh directory.
 Inspect an APK before selecting a decryptor:
 
 ```text
-apkflay identify sample.apk --json
-apkflay keys sample.apk --json
-apkflay keys sample.apk --show-values --max-keys 512
+dvkpry identify sample.apk --json
+dvkpry keys sample.apk --json
+dvkpry keys sample.apk --show-values --max-keys 512
 ```
 
 `identify` reports archive completeness, nested APK names, and family-specific
@@ -272,8 +272,8 @@ Lists the built-in adapter metadata used by bounded discovery. The output is
 plain text by default and can be consumed by automation as JSON:
 
 ```text
-apkflay profiles
-apkflay profiles --json
+dvkpry profiles
+dvkpry profiles --json
 ```
 
 Each profile records its command module, trigger type, default asset or required
@@ -288,7 +288,7 @@ stream. Extract the blob from the carrier APK before running this command;
 the command does not open an APK itself.
 
 ```text
-apkflay lcg INPUT -o OUTPUT [options]
+dvkpry lcg INPUT -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -310,7 +310,7 @@ Decrypts the conventional `assets/update.enc` carrier with a repeating XOR
 key. This is usually the first layer around an inner APK.
 
 ```text
-apkflay upd APK -o OUTPUT [options]
+dvkpry upd APK -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -335,7 +335,7 @@ Decrypts one asset in a repeating-XOR staged family. The stream offset lets
 multiple shards be decrypted as one logical byte stream.
 
 ```text
-apkflay shard APK ASSET -o OUTPUT [options]
+dvkpry shard APK ASSET -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -362,7 +362,7 @@ repeating-XOR decrypts it, verifies the `SPKZ` wrapper, inflates the DEFLATE
 stream, verifies the inner `SPK1` marker, and writes the inflated body.
 
 ```text
-apkflay spk APK -o OUTPUT [options]
+dvkpry spk APK -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -383,7 +383,7 @@ AES-CBC, checks compressed and original SHA-256 hashes, inflates the result,
 and verifies the final ZIP.
 
 ```text
-apkflay staged APK -o OUTPUT [options]
+dvkpry staged APK -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -406,7 +406,7 @@ Decrypts the Fogky-style layered asset: an XOR pad, four RC4 KSA passes, and
 AES-GCM. It also understands `MSZ1` containers containing named records.
 
 ```text
-apkflay fogky APK ASSET -o OUTPUT [--key HEX] [--raw]
+dvkpry fogky APK ASSET -o OUTPUT [--key HEX] [--raw]
 ```
 
 | Option | Default | Meaning |
@@ -430,7 +430,7 @@ encrypted and checked for `dex\n`; stage 2 is AES-CBC encrypted with a key
 derived from the stage-2 asset name and is checked as a ZIP.
 
 ```text
-apkflay signed APK [options]
+dvkpry signed APK [options]
 ```
 
 | Option | Default | Meaning |
@@ -453,7 +453,7 @@ finds seeds associated with the selected method, applies the supported
 signed-family decoder, and reports readable results.
 
 ```text
-apkflay oracle CLASSES.DEX [options]
+dvkpry oracle CLASSES.DEX [options]
 ```
 
 | Option | Default | Meaning |
@@ -474,7 +474,7 @@ Reconstructs a key assembled from separate `const` and `aput-byte` writes in
 `dexdump -d` output.
 
 ```text
-apkflay splitkey DEXDUMP_DUMP [--class SUBSTRING] [--method METHOD] [options]
+dvkpry splitkey DEXDUMP_DUMP [--class SUBSTRING] [--method METHOD] [options]
 ```
 
 | Option | Default | Meaning |
@@ -494,9 +494,9 @@ flow. Generate the input separately, for example:
 
 ```bash
 dexdump -d classes.dex > classes.dump.txt
-apkflay splitkey classes.dump.txt --class MainActivity --method keyBuilder -o key.bin
-apkflay splitkey classes.dump.txt --json
-apkflay splitkey classes.dump.txt --method keyBuilder --format hex -o key.hex
+dvkpry splitkey classes.dump.txt --class MainActivity --method keyBuilder -o key.bin
+dvkpry splitkey classes.dump.txt --json
+dvkpry splitkey classes.dump.txt --method keyBuilder --format hex -o key.hex
 ```
 
 Use `--format hex` to produce a file compatible with decryptors' `--key-file`
@@ -510,7 +510,7 @@ targets the x86-64 ELF64 little-endian slice, locates the JNI oracle jump
 table, walks its setup instructions, and writes decoded strings.
 
 ```text
-apkflay elforacle SOFILE -o OUTPUT [options]
+dvkpry elforacle SOFILE -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -533,7 +533,7 @@ hex key or read 16 raw key bytes directly from a native library at a literal
 file offset.
 
 ```text
-apkflay midctr APK -o OUTPUT (--key HEX | --so FILE) [options]
+dvkpry midctr APK -o OUTPUT (--key HEX | --so FILE) [options]
 ```
 
 | Option | Default | Meaning |
@@ -558,7 +558,7 @@ permutation, nibble transformation, a SHA-256 counter stream, and a final
 HMAC-derived AES-GCM layer.
 
 ```text
-apkflay cloak APK -o OUTPUT [options]
+dvkpry cloak APK -o OUTPUT [options]
 ```
 
 | Option | Default | Meaning |
@@ -584,7 +584,7 @@ The key text is an obfuscated hex representation: its first byte is a prefix
 used to decode the remaining hex bytes.
 
 ```text
-apkflay aes-gcm-hkdf APK ASSET -o OUTPUT (--hk TEXT | --hk-file FILE) [options]
+dvkpry aes-gcm-hkdf APK ASSET -o OUTPUT (--hk TEXT | --hk-file FILE) [options]
 ```
 
 | Option | Default | Meaning |
@@ -610,7 +610,7 @@ stream with `SHA-256(key)`, decrypts AES-CBC, removes PKCS#7 padding, and
 inflates gzip.
 
 ```text
-apkflay chunked-aes-gzip APK -o OUTPUT (--key HEX | --key-file FILE) [options]
+dvkpry chunked-aes-gzip APK -o OUTPUT (--key HEX | --key-file FILE) [options]
 ```
 
 | Option | Default | Meaning |
@@ -635,7 +635,7 @@ Decrypts an asset with a repeating XOR key and then requires standard gzip
 compression.
 
 ```text
-apkflay xor-gzip APK [ASSET] -o OUTPUT (--key HEX | --key-file FILE) [options]
+dvkpry xor-gzip APK [ASSET] -o OUTPUT (--key HEX | --key-file FILE) [options]
 ```
 
 | Option | Default | Meaning |
@@ -659,7 +659,7 @@ configured bytecode store, extracts DEX files appended to the stub
 bytes, and repairs DEX SHA-1/Adler-32 headers.
 
 ```text
-apkflay dpt APK [-o OUTDIR] [--oooo ASSET]
+dvkpry dpt APK [-o OUTDIR] [--oooo ASSET]
 ```
 
 | Option | Default | Meaning |
@@ -679,7 +679,7 @@ after its first `END_NAMESPACE` chunk. This can remove filler chunks that
 confuse some parsers.
 
 ```text
-apkflay axml-trim APK -o OUTPUT [--entry AndroidManifest.xml]
+dvkpry axml-trim APK -o OUTPUT [--entry AndroidManifest.xml]
 ```
 
 | Option | Default | Meaning |
@@ -714,7 +714,7 @@ Run the Python test suite and static checks from a checkout:
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q apkflay tests
+python -m compileall -q dvkpry tests
 python -m ruff check .
 python -m mypy
 python -m build
@@ -728,4 +728,4 @@ npm pack --dry-run
 ```
 
 To exercise the complete first-run path, use a disposable environment with
-Python and network access, then run `apkflay --version` after installation.
+Python and network access, then run `dvkpry --version` after installation.
